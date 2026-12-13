@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiago | Ciência de Dados, Machine Learning & IA Aplicada</title>
+  <meta
+    name="description"
+    content="Portfólio técnico de Ciência de Dados e IA: SQL/DuckDB, Machine Learning tabular calibrado, Séries Temporais, RAG Auditável e Visão Computacional Multimodal."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="antialiased selection:bg-sky-500/30">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/40 backdrop-blur-md bg-slate-950/75 light:bg-white/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#topo" class="font-mono-tech text-sm font-semibold tracking-tight flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span>tiago-kv<span class="text-sky-400">.github.io</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-sec">
+        <a href="#projetos" class="hover:text-sky-400 transition-colors">Projetos</a>
+        <a href="#arquitetura" class="hover:text-sky-400 transition-colors">Arquitetura</a>
+        <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="surface-elevated px-3 py-1.5 rounded-lg text-sm cursor-pointer hover:border-sky-400/50 transition-colors"
+          aria-label="Alternar tema"
+          title="Alternar tema claro/escuro"
+        >
+          <span id="theme-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero -->
+    <section class="hero-glow border-b border-slate-800/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 font-mono-tech text-xs px-3 py-1.5 rounded-full surface-elevated text-sky-400 mb-6">
+            <span>Ciência de Dados & IA Aplicada</span>
+            <span class="text-mut">•</span>
+            <span>7 Projetos Reais + 2 Entregas Fase 3</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+            Modelos auditáveis, dados públicos reais e sistemas de IA orientados a decisão de negócio.
+          </h1>
+
+          <p class="text-base sm:text-lg text-sec leading-relaxed mb-8">
+            Soluções ponta a ponta da ingestão de dados à interface interativa:
+            prevenção rigorosa de <em>data leakage</em>, calibração de probabilidades,
+            explicabilidade com SHAP, busca híbrida RAG, séries temporais causais e visão computacional multimodal.
+          </p>
+
+          <!-- Stack -->
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Python 3.11</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">SQL / DuckDB</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">XGBoost & LightGBM</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Séries Temporais</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">RAG / Cross-Encoder</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Fashion-CLIP / PyTorch</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">FastAPI / Docker / Streamlit</span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="https://github.com/tiago-kv"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition-colors"
+            >
+              GitHub (tiago-kv) ↗
+            </a>
+            <!-- Substitua pelo link completo do seu perfil no LinkedIn -->
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl surface-elevated font-semibold text-sm hover:border-sky-400/50 transition-colors"
+            >
+              LinkedIn ↗
+            </a>
+            <!-- Adicione seu currículo em assets/cv-tiago.pdf para habilitar o download direto -->
+            <a
+              href="assets/cv-tiago.pdf"
+              download="CV-Tiago-Data-Science.pdf"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl surface-elevated font-semibold text-sm text-emerald-400 hover:border-emerald-400/50 transition-colors"
+              title="Adicione seu arquivo assets/cv-tiago.pdf para download direto"
+            >
+              Baixar CV (PDF) ↓
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Filters -->
+    <section id="projetos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Projetos em Destaque</h2>
+          <p class="text-sm sm:text-base text-sec">
+            Cada projeto inclui validação reprodutível, testes automatizados (<code>pytest</code>) e análise de impacto.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar projetos por trilha">
+          <button type="button" data-track="all" class="filter-btn active text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
+            Todos (9)
+          </button>
+          <button type="button" data-track="ai-vision" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
+            IA Generativa & Visão (3)
+          </button>
+          <button type="button" data-track="finance-risk" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
+            Finanças, Risco & Fraude (3)
+          </button>
+          <button type="button" data-track="public-health" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
+            Saúde, Logística & Dados Públicos (3)
+          </button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Architecture & Engineering Section -->
+    <section id="arquitetura" class="border-t border-slate-800/40 py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-10">
+          <span class="font-mono-tech text-xs uppercase tracking-wider text-sky-400">Engenharia & Padrão de Produção</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 mb-3">
+            Como os projetos combinam Dados, ML e Serving
+          </h2>
+          <p class="text-sm sm:text-base text-sec">
+            Todos os repositórios seguem governança padronizada: ambientes isolados, zero caminhos absolutos, testes unitários com bases sintéticas e CI no GitHub Actions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="surface-card rounded-2xl p-5">
+            <div class="font-mono-tech text-xs text-sky-400 mb-2">01 / INGESTÃO & SQL</div>
+            <h3 class="font-bold mb-2">Coleta Resiliente & OLAP</h3>
+            <p class="text-sm text-sec leading-relaxed">
+              APIs oficiais (BCB, IBGE, Câmara, OpenDATASUS, PRF), web scraping ético e camadas Silver em Parquet ZSTD com DuckDB e arquivos <code>.sql</code>.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5">
+            <div class="font-mono-tech text-xs text-sky-400 mb-2">02 / MODELAGEM</div>
+            <h3 class="font-bold mb-2">Validação Anti-Leakage</h3>
+            <p class="text-sm text-sec leading-relaxed">
+              Splits <em>out-of-time</em>, <code>Pipeline</code> encapsulado por fold, calibração isotônica de PD, séries temporais causais e busca multimodal CLIP + FAISS.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5">
+            <div class="font-mono-tech text-xs text-emerald-400 mb-2">03 / EXPLICABILIDADE</div>
+            <h3 class="font-bold mb-2">Auditabilidade & Custo</h3>
+            <p class="text-sm text-sec leading-relaxed">
+              SHAP local/global, grafos bipartidos NetworkX, guardrails de abstenção no RAG e otimização de limiares por matriz de custo financeiro.
+            </p>
+          </div>
+
+          <div class="surface-card rounded-2xl p-5">
+            <div class="font-mono-tech text-xs text-emerald-400 mb-2">04 / SERVING & QA</div>
+            <h3 class="font-bold mb-2">Apps, APIs & CI Verde</h3>
+            <p class="text-sm text-sec leading-relaxed">
+              Interfaces Streamlit / Hugging Face Spaces, integração com modelos no Hub, arquitetura preparada para FastAPI + Docker e testes automatizados via <code>pytest</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800/40 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mut">
+      <div>© 2026 Tiago — Portfólio de Ciência de Dados & IA.</div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
+        <a href="https://huggingface.co/spaces/LossAndFound/visual_style_consultant" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">HF Space Demo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="surface-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button
+        id="close-modal"
+        type="button"
+        class="absolute top-5 right-5 w-9 h-9 rounded-lg surface-elevated flex items-center justify-center text-sec hover:text-sky-400 cursor-pointer"
+        aria-label="Fechar detalhes"
+      >
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

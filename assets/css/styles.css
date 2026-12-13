@@ -1,0 +1,110 @@
+:root {
+  --bg-primary: #0b1120;
+  --bg-secondary: #111827;
+  --bg-card: #151f32;
+  --bg-elevated: #1e293b;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(56, 189, 248, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-emerald: #10b981;
+}
+
+html.light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-hover: rgba(2, 132, 199, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #0284c7;
+  --accent-emerald: #059669;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.hero-glow {
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 20%, rgba(16, 185, 129, 0.10), transparent 38%);
+}
+
+html.light .hero-glow {
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(2, 132, 199, 0.09), transparent 45%),
+    radial-gradient(circle at 82% 20%, rgba(5, 150, 105, 0.08), transparent 40%);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: 0 14px 34px -14px rgba(2, 132, 199, 0.28);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.text-sec {
+  color: var(--text-secondary);
+}
+
+.text-mut {
+  color: var(--text-muted);
+}
+
+.filter-btn {
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  background-color: var(--bg-secondary);
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--accent);
+  color: #0b1120;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+html.light .filter-btn.active {
+  color: #ffffff;
+}
+
+.modal-backdrop {
+  backdrop-filter: blur(6px);
+  background-color: rgba(2, 6, 23, 0.72);
+}
+
+.blueprint-grid {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
