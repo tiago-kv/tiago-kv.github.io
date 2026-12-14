@@ -17,10 +17,9 @@ tiago-kv.github.io/
 └── README.md
 ```
 
-## Personalização rápida antes de publicar
+## Personalização rápida
 
-1. **LinkedIn:** abra `index.html`, localize `https://www.linkedin.com` na seção Hero e cole a URL completa do seu perfil.
-2. **Currículo (CV):** salve seu PDF como `assets/cv-tiago.pdf` para que o botão **Baixar CV (PDF)** funcione diretamente no site.
+Os links principais (GitHub, LinkedIn e e-mail) ficam na seção Hero e no rodapé de `index.html`.
 
 ## Como publicar no GitHub Pages em 2 cliques
 
