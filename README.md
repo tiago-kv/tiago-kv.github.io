@@ -1,6 +1,6 @@
 # Site Vitrine — Portfólio de Ciência de Dados & IA (`tiago-kv.github.io`)
 
-Site estático em **HTML5 + Tailwind CSS + JavaScript** pronto para publicação gratuita no **GitHub Pages** (`https://tiago-kv.github.io`), reunindo os **7 projetos concluídos** e **2 entregas planejadas (Fase 3)**.
+Site estático em **HTML5 + Tailwind CSS + JavaScript** pronto para publicação gratuita no **GitHub Pages** (`https://tiago-kv.github.io`), reunindo os **7 projetos concluídos** de Ciência de Dados e IA.
 
 ## Estrutura
 

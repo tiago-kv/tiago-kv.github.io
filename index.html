@@ -20,7 +20,7 @@
 </head>
 <body class="antialiased selection:bg-sky-500/30">
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/40 backdrop-blur-md bg-slate-950/75 light:bg-white/80">
+  <header class="site-header sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#topo" class="font-mono-tech text-sm font-semibold tracking-tight flex items-center gap-2">
         <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
@@ -29,11 +29,12 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-sec">
         <a href="#projetos" class="hover:text-sky-400 transition-colors">Projetos</a>
+        <a href="#sobre" class="hover:text-sky-400 transition-colors">Sobre Mim</a>
         <a href="#arquitetura" class="hover:text-sky-400 transition-colors">Arquitetura</a>
         <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <button
           id="theme-toggle"
           type="button"
@@ -43,7 +44,23 @@
         >
           <span id="theme-icon">☀️</span>
         </button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden surface-elevated px-3 py-1.5 rounded-lg text-sm cursor-pointer hover:border-sky-400/50 transition-colors"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
       </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-700/30 px-4 py-3 space-y-2 text-sm">
+      <a href="#projetos" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">Projetos</a>
+      <a href="#sobre" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">Sobre Mim</a>
+      <a href="#arquitetura" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">Arquitetura</a>
+      <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">GitHub ↗</a>
     </div>
   </header>
 
@@ -55,7 +72,7 @@
           <div class="inline-flex items-center gap-2 font-mono-tech text-xs px-3 py-1.5 rounded-full surface-elevated text-sky-400 mb-6">
             <span>Ciência de Dados & IA Aplicada</span>
             <span class="text-mut">•</span>
-            <span>7 Projetos Reais + 2 Entregas Fase 3</span>
+            <span>7 Projetos Ponta a Ponta</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
@@ -76,7 +93,7 @@
             <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Séries Temporais</span>
             <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">RAG / Cross-Encoder</span>
             <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Fashion-CLIP / PyTorch</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">FastAPI / Docker / Streamlit</span>
+            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Streamlit / GitHub Actions CI</span>
           </div>
 
           <!-- CTAs -->
@@ -124,21 +141,51 @@
 
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar projetos por trilha">
           <button type="button" data-track="all" class="filter-btn active text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            Todos (9)
+            Todos (7)
           </button>
           <button type="button" data-track="ai-vision" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            IA Generativa & Visão (3)
+            IA Generativa & Visão (2)
           </button>
           <button type="button" data-track="finance-risk" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
             Finanças, Risco & Fraude (3)
           </button>
           <button type="button" data-track="public-health" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            Saúde, Logística & Dados Públicos (3)
+            Saúde, Logística & Dados Públicos (2)
           </button>
         </div>
       </div>
 
       <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Sobre Mim -->
+    <section id="sobre" class="border-t border-slate-800/40 py-14">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl">
+            <span class="font-mono-tech text-xs uppercase tracking-wider text-emerald-400">Sobre Mim</span>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1 mb-3">
+              Base analítica em Economia & Finanças unida à Engenharia de Dados e ML
+            </h2>
+            <p class="text-sm sm:text-base text-sec leading-relaxed">
+              Minha formação voltada a <strong>Economia, Finanças e Contabilidade</strong> orienta cada modelo que construo:
+              em vez de otimizar apenas métricas abstratas, traduzo o desempenho técnico em
+              <strong>custo financeiro esperado</strong>, <strong>auditoria fiscal</strong>, <strong>transmissão macroeconômica</strong> e
+              <strong>dimensionamento operacional</strong> — sempre com validação temporal rigorosa, explicabilidade e testes automatizados.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 shrink-0 font-mono-tech text-xs">
+            <div class="surface-elevated rounded-xl px-4 py-3">
+              <div class="text-sky-400 font-bold text-lg">7</div>
+              <div class="text-sec">Projetos com CI</div>
+            </div>
+            <div class="surface-elevated rounded-xl px-4 py-3">
+              <div class="text-emerald-400 font-bold text-lg">100%</div>
+              <div class="text-sec">Testes pytest</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Architecture & Engineering Section -->
@@ -181,9 +228,9 @@
 
           <div class="surface-card rounded-2xl p-5">
             <div class="font-mono-tech text-xs text-emerald-400 mb-2">04 / SERVING & QA</div>
-            <h3 class="font-bold mb-2">Apps, APIs & CI Verde</h3>
+            <h3 class="font-bold mb-2">Apps, Hub & CI Verde</h3>
             <p class="text-sm text-sec leading-relaxed">
-              Interfaces Streamlit / Hugging Face Spaces, integração com modelos no Hub, arquitetura preparada para FastAPI + Docker e testes automatizados via <code>pytest</code>.
+              Interfaces Streamlit / Hugging Face Spaces, modelos versionados no Hub, bases sintéticas para testes unitários via <code>pytest</code> e workflows automáticos no GitHub Actions.
             </p>
           </div>
         </div>

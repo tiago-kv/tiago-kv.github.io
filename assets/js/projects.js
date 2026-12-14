@@ -181,55 +181,5 @@ window.PORTFOLIO_PROJECTS = [
       "Auditoria provou censura administrativa homogênea entre curados (63,9%) e óbitos (66,0%), sem correlação com completude estadual (Spearman rho=+0,097, p=0,630).",
       "COVID-19 (33,2%) apresentou letalidade na UTI 6,6x maior que outros vírus respiratórios pediátricos (5,0%)."
     ]
-  },
-  {
-    id: "visao-gradcam-api",
-    status: "upcoming",
-    track: "ai-vision",
-    area: "Visão Computacional & Serving em Produção",
-    title: "Classificador Visual com Grad-CAM + API FastAPI/Docker",
-    impact:
-      "Pipeline de visão computacional explicável em PyTorch com mapas de calor Grad-CAM servidos via API REST containerizada.",
-    metricLabel: "Status da Entrega",
-    metricValue: "Próxima Entrega — Fase 3",
-    image: "",
-    imageAlt: "Arquitetura planejada PyTorch + Grad-CAM + FastAPI + Docker",
-    stack: ["PyTorch", "Grad-CAM", "FastAPI", "Docker", "Pytest", "ONNX / CPU"],
-    repoUrl: "https://github.com/tiago-kv",
-    demoUrl: "",
-    demoLabel: "Em Construção — Fase 3",
-    problem:
-      "Modelos de classificação por imagem em ambientes críticos precisam justificar visualmente em qual região da foto basearam a predição e rodar desacoplados em containers leves.",
-    architecture:
-      "Fine-tuning em PyTorch com geração automática de overlay Grad-CAM, validação em conjunto holdout, exportação leve e API REST FastAPI empacotada em Docker com healthcheck e testes de contrato.",
-    results: [
-      "Arquitetura desenhada para latência baixa em CPU e explicabilidade visual por requisição.",
-      "Documentação OpenAPI automática (/docs) e imagem Docker reproduzível."
-    ]
-  },
-  {
-    id: "agro-clima-cloud",
-    status: "upcoming",
-    track: "public-health",
-    area: "Agro, Clima & Engenharia Cloud",
-    title: "Monitor Climático-Agrícola & Pipeline Cloud",
-    impact:
-      "Ingestão automatizada de séries climáticas e produtividade agrícola com persistência relacional em PostgreSQL/Supabase.",
-    metricLabel: "Status da Entrega",
-    metricValue: "Próxima Entrega — Fase 3",
-    image: "",
-    imageAlt: "Arquitetura planejada de pipeline Cloud PostgreSQL/Supabase",
-    stack: ["PostgreSQL", "Supabase", "Python ETL", "SQL", "Análise Espacial", "GitHub Actions"],
-    repoUrl: "https://github.com/tiago-kv",
-    demoUrl: "",
-    demoLabel: "Em Construção — Fase 3",
-    problem:
-      "Cruzar anomalias climáticas (precipitação/temperatura) com risco de quebra de safra exige histórico estruturado em banco relacional na nuvem com atualização incremental.",
-    architecture:
-      "Pipeline ETL idempotente conectando APIs meteorológicas abertas e dados agrícolas municipais, modelagem relacional em PostgreSQL/Supabase e camada analítica SQL para alertas regionais.",
-    results: [
-      "Foco em engenharia de dados cloud, particionamento temporal e modelagem SQL escalável.",
-      "Pronto para consumo por painéis executivos e APIs de risco agrícola."
-    ]
   }
 ];

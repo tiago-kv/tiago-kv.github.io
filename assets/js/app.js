@@ -6,6 +6,21 @@
   const closeModalBtn = document.getElementById("close-modal");
   const themeToggle = document.getElementById("theme-toggle");
   const themeIcon = document.getElementById("theme-icon");
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 
   const projects = window.PORTFOLIO_PROJECTS || [];
   let activeTrack = "all";
@@ -135,7 +150,7 @@
       : "";
 
     modalBody.innerHTML = `
-      <div class="flex items-center justify-between gap-3 flex-wrap mb-2">
+      <div class="flex items-center justify-between gap-3 flex-wrap mb-2 pr-12">
         <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">${project.area}</span>
         <span class="font-mono-tech text-xs px-2.5 py-1 rounded-full surface-elevated text-sec">${project.metricValue}</span>
       </div>
