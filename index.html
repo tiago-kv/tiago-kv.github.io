@@ -1,273 +1,486 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiago Klein Valaski | Ciência de Dados, Machine Learning & IA Aplicada</title>
+  <title>Tiago Klein Valaski | Ciência de Dados, Machine Learning &amp; IA Aplicada</title>
   <meta
     name="description"
     content="Portfólio técnico de Ciência de Dados e IA: SQL/DuckDB, Machine Learning tabular calibrado, Séries Temporais, RAG Auditável e Visão Computacional Multimodal."
   />
-
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --text: #18181B;
+      --heading: #111113;
+      --muted: #52525B;
+      --subtle: #71717A;
+      --border: #E4E2DD;
+      --border-strong: #18181B;
+      --accent: #9A3412;
+      --btn-bg: #18181B;
+      --btn-text: #FAF8F5;
+    }
+
+    html.dark {
+      --bg: #0B0B0D;
+      --surface: #121215;
+      --text: #E4E4E7;
+      --heading: #FFFFFF;
+      --muted: #A1A1AA;
+      --subtle: #71717A;
+      --border: #27272A;
+      --border-strong: #FAFAFA;
+      --accent: #F59E0B;
+      --btn-bg: #FAFAFA;
+      --btn-text: #09090B;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .font-serif-editorial {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    }
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-sky-500/30">
-  <!-- Navbar -->
-  <header class="site-header sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#topo" class="font-mono-tech text-sm font-semibold tracking-tight flex items-center gap-2">
-        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-        <span>tiago-kv<span class="text-sky-400">.github.io</span></span>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b" style="background-color: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-color: var(--border);">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#topo" class="flex items-baseline gap-2.5">
+        <span class="font-serif-editorial text-2xl tracking-tight" style="color: var(--heading);">Tiago Klein Valaski</span>
+        <span class="hidden sm:inline text-xs" style="color: var(--subtle);">Economia &amp; Ciência de Dados</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm text-sec">
-        <a href="#projetos" class="hover:text-sky-400 transition-colors">Projetos</a>
-        <a href="#sobre" class="hover:text-sky-400 transition-colors">Sobre Mim</a>
-        <a href="#arquitetura" class="hover:text-sky-400 transition-colors">Arquitetura</a>
-        <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium" style="color: var(--muted);">
+        <a href="#projetos" class="hover:opacity-75 transition-opacity">Projetos</a>
+        <a href="#sobre" class="hover:opacity-75 transition-opacity">Sobre Mim</a>
+        <a href="#arquitetura" class="hover:opacity-75 transition-opacity">Arquitetura</a>
+        <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:opacity-75 transition-opacity">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/tiago-valaski" target="_blank" rel="noopener noreferrer" class="hover:opacity-75 transition-opacity">LinkedIn ↗</a>
+        <button id="theme-toggle" type="button" class="px-2.5 py-1 border rounded text-[11px] font-mono-tabular cursor-pointer" style="border-color: var(--border); color: var(--text);">
+          Modo Escuro
+        </button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button
-          id="theme-toggle"
-          type="button"
-          class="surface-elevated px-3 py-1.5 rounded-lg text-sm cursor-pointer hover:border-sky-400/50 transition-colors"
-          aria-label="Alternar tema"
-          title="Alternar tema claro/escuro"
-        >
-          <span id="theme-icon">☀️</span>
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-2">
+        <button id="theme-toggle-mobile" type="button" class="px-2.5 py-1 border rounded text-[11px] font-mono-tabular cursor-pointer" style="border-color: var(--border); color: var(--text);">
+          Escuro
         </button>
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="md:hidden surface-elevated px-3 py-1.5 rounded-lg text-sm cursor-pointer hover:border-sky-400/50 transition-colors"
-          aria-label="Abrir menu"
-          aria-expanded="false"
-        >
-          ☰
+        <button id="mobile-menu-btn" type="button" class="text-xs font-medium px-3 py-1.5 border rounded cursor-pointer" style="border-color: var(--border); color: var(--text);" aria-label="Abrir menu">
+          Menu
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-700/30 px-4 py-3 space-y-2 text-sm">
-      <a href="#projetos" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">Projetos</a>
-      <a href="#sobre" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">Sobre Mim</a>
-      <a href="#arquitetura" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">Arquitetura</a>
-      <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sec hover:text-sky-400 transition-colors">GitHub ↗</a>
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t px-5 py-4 space-y-3 text-sm" style="background-color: var(--bg); border-color: var(--border); color: var(--muted);">
+      <a href="#projetos" class="block py-1">Projetos</a>
+      <a href="#sobre" class="block py-1">Sobre Mim</a>
+      <a href="#arquitetura" class="block py-1">Arquitetura</a>
+      <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="block py-1">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/tiago-valaski" target="_blank" rel="noopener noreferrer" class="block py-1">LinkedIn ↗</a>
+      <a href="mailto:tiago.kv@hotmail.com" class="block py-1">tiago.kv@hotmail.com</a>
     </div>
   </header>
 
-  <main id="topo">
+  <main id="topo" class="max-w-5xl mx-auto px-5 sm:px-8">
     <!-- Hero -->
-    <section class="hero-glow border-b border-slate-800/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 font-mono-tech text-xs px-3 py-1.5 rounded-full surface-elevated text-sky-400 mb-6">
-            <span>Ciência de Dados & IA Aplicada</span>
-            <span class="text-mut">•</span>
-            <span>7 Projetos Ponta a Ponta</span>
-          </div>
+    <section class="pt-14 pb-12 sm:pt-20 sm:pb-16 border-b" style="border-color: var(--border);">
+      <p class="font-mono-tabular text-xs uppercase tracking-[0.12em] mb-4" style="color: var(--accent);">
+        Ciência de Dados · Risco, Macroeconomia &amp; IA Auditável
+      </p>
+      <h1 class="font-serif-editorial text-4xl sm:text-6xl leading-[1.06] tracking-tight max-w-4xl mb-6" style="color: var(--heading);">
+        Modelos auditáveis, dados públicos reais e sistemas de IA orientados a decisão de negócio.
+      </h1>
+      <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-8" style="color: var(--muted);">
+        Soluções ponta a ponta da ingestão de dados à interface interativa: prevenção rigorosa de <em>data leakage</em>, calibração de probabilidades, explicabilidade com SHAP, busca híbrida RAG, séries temporais causais e visão computacional multimodal.
+      </p>
 
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
-            Modelos auditáveis, dados públicos reais e sistemas de IA orientados a decisão de negócio.
-          </h1>
-
-          <p class="text-base sm:text-lg text-sec leading-relaxed mb-8">
-            Soluções ponta a ponta da ingestão de dados à interface interativa:
-            prevenção rigorosa de <em>data leakage</em>, calibração de probabilidades,
-            explicabilidade com SHAP, busca híbrida RAG, séries temporais causais e visão computacional multimodal.
-          </p>
-
-          <!-- Stack -->
-          <div class="flex flex-wrap gap-2 mb-8">
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Python 3.11</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">SQL / DuckDB</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">XGBoost & LightGBM</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Séries Temporais</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">RAG / Cross-Encoder</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Fashion-CLIP / PyTorch</span>
-            <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg surface-elevated text-sec">Streamlit / GitHub Actions CI</span>
-          </div>
-
-          <!-- CTAs -->
-          <div class="flex flex-wrap items-center gap-3">
-            <a
-              href="https://github.com/tiago-kv"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition-colors"
-            >
-              GitHub (tiago-kv) ↗
-            </a>
-            <a
-              href="https://www.linkedin.com/in/tiago-valaski"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl surface-elevated font-semibold text-sm hover:border-sky-400/50 transition-colors"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href="mailto:tiago.kv@hotmail.com"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl surface-elevated font-semibold text-sm text-emerald-400 hover:border-emerald-400/50 transition-colors"
-            >
-              Contato (E-mail)
-            </a>
-          </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t text-xs" style="border-color: var(--border);">
+        <div>
+          <div class="mb-1" style="color: var(--subtle);">Portfólio</div>
+          <div class="font-medium" style="color: var(--heading);">7 projetos com CI</div>
+        </div>
+        <div>
+          <div class="mb-1" style="color: var(--subtle);">Cloud &amp; Dados</div>
+          <div class="font-medium" style="color: var(--heading);">Fabric / Azure · DuckDB</div>
+        </div>
+        <div>
+          <div class="mb-1" style="color: var(--subtle);">Localização</div>
+          <div class="font-medium" style="color: var(--heading);">Curitiba, PR</div>
+        </div>
+        <div>
+          <div class="mb-1" style="color: var(--subtle);">Contato Direto</div>
+          <a href="mailto:tiago.kv@hotmail.com" class="font-medium underline underline-offset-4" style="color: var(--accent);">tiago.kv@hotmail.com</a>
         </div>
       </div>
     </section>
 
-    <!-- Projects & Filters -->
-    <section id="projetos" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <!-- Projects Section -->
+    <section id="projetos" class="py-14 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b-2" style="border-color: var(--border-strong);">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Projetos em Destaque</h2>
-          <p class="text-sm sm:text-base text-sec">
-            Cada projeto inclui validação reprodutível, testes automatizados (<code>pytest</code>) e análise de impacto.
-          </p>
+          <p class="font-mono-tabular text-xs uppercase tracking-[0.1em] mb-1" style="color: var(--subtle);">Índice Visual &amp; Técnico</p>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl" style="color: var(--heading);">Projetos em Destaque</h2>
         </div>
 
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar projetos por trilha">
-          <button type="button" data-track="all" class="filter-btn active text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            Todos (7)
-          </button>
-          <button type="button" data-track="ai-vision" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            IA Generativa & Visão (2)
-          </button>
-          <button type="button" data-track="finance-risk" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            Finanças, Risco & Fraude (3)
-          </button>
-          <button type="button" data-track="public-health" class="filter-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl cursor-pointer">
-            Saúde, Logística & Dados Públicos (2)
-          </button>
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2 text-xs" id="filter-bar">
+          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded border font-medium cursor-pointer" style="border-color: var(--border-strong); background-color: var(--btn-bg); color: var(--btn-text);">Todos (7)</button>
+          <button data-filter="financas" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Finanças &amp; Risco (3)</button>
+          <button data-filter="ia" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">IA &amp; Visão (2)</button>
+          <button data-filter="publicos" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Dados Públicos &amp; SQL (2)</button>
         </div>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <!-- Editorial List with Framed Project Visuals -->
+      <div id="projects-list" class="divide-y" style="border-color: var(--border);"></div>
     </section>
 
     <!-- Sobre Mim -->
-    <section id="sobre" class="border-t border-slate-800/40 py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-3xl">
-            <span class="font-mono-tech text-xs uppercase tracking-wider text-emerald-400">Sobre Mim</span>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mt-1 mb-3">
-              Tiago Klein Valaski — Economia, Engenharia de Dados & Machine Learning
-            </h2>
-            <p class="text-sm sm:text-base text-sec leading-relaxed">
-              Graduado em <strong>Economia (FESP)</strong> e mestrando/MBA em <strong>Data Science, IA e Analytics (USP)</strong>,
-              atuo conectando dados financeiros e operacionais à tomada de decisão. Tenho experiência com
-              <strong>arquitetura Medalhão em nuvem (Microsoft Fabric / Azure)</strong>, automação documental com <strong>OCR</strong>,
-              <strong>modelagem de risco de crédito e inadimplência</strong> e soluções ponta a ponta com validação rigorosa,
-              explicabilidade e testes automatizados. Inglês e Espanhol avançados.
-            </p>
-          </div>
-          <div class="grid grid-cols-2 gap-3 shrink-0 font-mono-tech text-xs">
-            <div class="surface-elevated rounded-xl px-4 py-3">
-              <div class="text-sky-400 font-bold text-lg">7</div>
-              <div class="text-sec">Projetos com CI</div>
-            </div>
-            <div class="surface-elevated rounded-xl px-4 py-3">
-              <div class="text-emerald-400 font-bold text-lg">100%</div>
-              <div class="text-sec">Testes pytest</div>
-            </div>
-          </div>
+    <section id="sobre" class="py-14 sm:py-16 border-t grid grid-cols-1 md:grid-cols-12 gap-10" style="border-color: var(--border);">
+      <div class="md:col-span-5 space-y-4">
+        <p class="font-mono-tabular text-xs uppercase tracking-[0.1em]" style="color: var(--accent);">Sobre Mim</p>
+        <h2 class="font-serif-editorial text-3xl" style="color: var(--heading);">Economia, Engenharia de Dados &amp; Machine Learning.</h2>
+        <div class="pt-2 flex flex-wrap gap-3 text-xs">
+          <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="px-4 py-2 border font-medium rounded transition-opacity hover:opacity-80" style="border-color: var(--border-strong); color: var(--heading);">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/tiago-valaski" target="_blank" rel="noopener noreferrer" class="px-4 py-2 font-medium rounded transition-opacity hover:opacity-90" style="background-color: var(--accent); color: #FFFFFF;">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed" style="color: var(--muted);">
+        <p>
+          Graduado em <strong style="color: var(--heading);">Economia (FESP)</strong> e mestrando/MBA em <strong style="color: var(--heading);">Data Science, IA e Analytics (USP)</strong>, atuo conectando dados financeiros e operacionais à tomada de decisão.
+        </p>
+        <p>
+          Tenho experiência com <strong style="color: var(--heading);">arquitetura Medalhão em nuvem (Microsoft Fabric / Azure)</strong>, automação documental com <strong style="color: var(--heading);">OCR</strong>, <strong style="color: var(--heading);">modelagem de risco de crédito e inadimplência</strong> e soluções ponta a ponta com validação rigorosa, explicabilidade e testes automatizados. Inglês e Espanhol avançados.
+        </p>
+      </div>
+    </section>
+
+    <!-- Architecture & Engineering Standards -->
+    <section id="arquitetura" class="py-14 sm:py-16 border-t" style="border-color: var(--border);">
+      <div class="max-w-2xl mb-10">
+        <p class="font-mono-tabular text-xs uppercase tracking-[0.1em] mb-1" style="color: var(--accent);">Engenharia &amp; Padrão de Produção</p>
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl mb-3" style="color: var(--heading);">Como os projetos combinam Dados, ML e Serving</h2>
+        <p class="text-sm sm:text-base" style="color: var(--muted);">
+          Todos os repositórios seguem governança padronizada: ambientes isolados, zero caminhos absolutos, testes unitários com bases sintéticas e CI no GitHub Actions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 border rounded-sm" style="border-color: var(--border); background-color: var(--surface);">
+          <div class="font-mono-tabular text-xs mb-2" style="color: var(--accent);">01 / INGESTÃO &amp; SQL</div>
+          <h3 class="font-semibold text-sm mb-1.5" style="color: var(--heading);">Coleta Resiliente &amp; OLAP</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--muted);">APIs oficiais (BCB, IBGE, Câmara, OpenDATASUS, PRF), web scraping ético e camadas Silver em Parquet ZSTD com DuckDB e arquivos <code>.sql</code>.</p>
+        </div>
+        <div class="p-5 border rounded-sm" style="border-color: var(--border); background-color: var(--surface);">
+          <div class="font-mono-tabular text-xs mb-2" style="color: var(--accent);">02 / MODELAGEM</div>
+          <h3 class="font-semibold text-sm mb-1.5" style="color: var(--heading);">Validação Anti-Leakage</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--muted);">Splits <em>out-of-time</em>, <code>Pipeline</code> encapsulado por fold, calibração isotônica de PD, séries temporais causais e busca multimodal CLIP + FAISS.</p>
+        </div>
+        <div class="p-5 border rounded-sm" style="border-color: var(--border); background-color: var(--surface);">
+          <div class="font-mono-tabular text-xs mb-2" style="color: var(--accent);">03 / EXPLICABILIDADE</div>
+          <h3 class="font-semibold text-sm mb-1.5" style="color: var(--heading);">Auditabilidade &amp; Custo</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--muted);">SHAP local/global, grafos bipartidos NetworkX, <em>guardrails</em> de abstenção no RAG e otimização de limiares por matriz de custo financeiro.</p>
+        </div>
+        <div class="p-5 border rounded-sm" style="border-color: var(--border); background-color: var(--surface);">
+          <div class="font-mono-tabular text-xs mb-2" style="color: var(--accent);">04 / SERVING &amp; QA</div>
+          <h3 class="font-semibold text-sm mb-1.5" style="color: var(--heading);">Apps, Hub &amp; CI Verde</h3>
+          <p class="text-xs leading-relaxed" style="color: var(--muted);">Interfaces Streamlit / Hugging Face Spaces, modelos versionados no Hub, bases sintéticas via <code>pytest</code> e GitHub Actions.</p>
         </div>
       </div>
     </section>
 
-    <!-- Architecture & Engineering Section -->
-    <section id="arquitetura" class="border-t border-slate-800/40 py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-10">
-          <span class="font-mono-tech text-xs uppercase tracking-wider text-sky-400">Engenharia & Padrão de Produção</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 mb-3">
-            Como os projetos combinam Dados, ML e Serving
-          </h2>
-          <p class="text-sm sm:text-base text-sec">
-            Todos os repositórios seguem governança padronizada: ambientes isolados, zero caminhos absolutos, testes unitários com bases sintéticas e CI no GitHub Actions.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono-tech text-xs text-sky-400 mb-2">01 / INGESTÃO & SQL</div>
-            <h3 class="font-bold mb-2">Coleta Resiliente & OLAP</h3>
-            <p class="text-sm text-sec leading-relaxed">
-              APIs oficiais (BCB, IBGE, Câmara, OpenDATASUS, PRF), web scraping ético e camadas Silver em Parquet ZSTD com DuckDB e arquivos <code>.sql</code>.
-            </p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono-tech text-xs text-sky-400 mb-2">02 / MODELAGEM</div>
-            <h3 class="font-bold mb-2">Validação Anti-Leakage</h3>
-            <p class="text-sm text-sec leading-relaxed">
-              Splits <em>out-of-time</em>, <code>Pipeline</code> encapsulado por fold, calibração isotônica de PD, séries temporais causais e busca multimodal CLIP + FAISS.
-            </p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono-tech text-xs text-emerald-400 mb-2">03 / EXPLICABILIDADE</div>
-            <h3 class="font-bold mb-2">Auditabilidade & Custo</h3>
-            <p class="text-sm text-sec leading-relaxed">
-              SHAP local/global, grafos bipartidos NetworkX, guardrails de abstenção no RAG e otimização de limiares por matriz de custo financeiro.
-            </p>
-          </div>
-
-          <div class="surface-card rounded-2xl p-5">
-            <div class="font-mono-tech text-xs text-emerald-400 mb-2">04 / SERVING & QA</div>
-            <h3 class="font-bold mb-2">Apps, Hub & CI Verde</h3>
-            <p class="text-sm text-sec leading-relaxed">
-              Interfaces Streamlit / Hugging Face Spaces, modelos versionados no Hub, bases sintéticas para testes unitários via <code>pytest</code> e workflows automáticos no GitHub Actions.
-            </p>
-          </div>
-        </div>
+    <!-- Footer -->
+    <footer class="py-10 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs" style="border-color: var(--border); color: var(--subtle);">
+      <div>© 2026 Tiago Klein Valaski — Curitiba, PR • Ciência de Dados &amp; IA.</div>
+      <div class="flex flex-wrap gap-5">
+        <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
+        <a href="https://www.linkedin.com/in/tiago-valaski" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>
+        <a href="mailto:tiago.kv@hotmail.com" class="hover:underline">tiago.kv@hotmail.com</a>
+        <a href="https://huggingface.co/spaces/LossAndFound/visual_style_consultant" target="_blank" rel="noopener noreferrer" class="hover:underline">HF Space Demo</a>
       </div>
-    </section>
+    </footer>
   </main>
 
-  <footer class="border-t border-slate-800/40 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mut">
-      <div>© 2026 Tiago Klein Valaski — Curitiba, PR • Ciência de Dados & IA.</div>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/tiago-kv" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">GitHub</a>
-        <a href="https://www.linkedin.com/in/tiago-valaski" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">LinkedIn</a>
-        <a href="mailto:tiago.kv@hotmail.com" class="hover:text-sky-400 transition-colors">tiago.kv@hotmail.com</a>
-        <a href="https://huggingface.co/spaces/LossAndFound/visual_style_consultant" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">HF Space Demo</a>
-      </div>
-    </div>
-  </footer>
-
   <!-- Modal -->
-  <div
-    id="project-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="surface-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
-      <button
-        id="close-modal"
-        type="button"
-        class="absolute top-5 right-5 w-9 h-9 rounded-lg surface-elevated flex items-center justify-center text-sec hover:text-sky-400 cursor-pointer"
-        aria-label="Fechar detalhes"
-      >
-        ✕
-      </button>
-      <div id="modal-body"></div>
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="max-w-3xl mx-auto my-8 border p-6 sm:p-8 relative" style="background-color: var(--bg); border-color: var(--border-strong);">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b" style="border-color: var(--border);">
+        <div>
+          <div id="modal-category" class="font-mono-tabular text-xs uppercase tracking-wider mb-1" style="color: var(--accent);"></div>
+          <h3 id="modal-title" class="font-serif-editorial text-2xl sm:text-3xl" style="color: var(--heading);"></h3>
+        </div>
+        <button id="modal-close" type="button" class="shrink-0 px-2.5 py-1 text-xs font-mono-tabular border cursor-pointer" style="border-color: var(--border); color: var(--text);">✕ Fechar</button>
+      </div>
+
+      <div class="py-5 space-y-5 text-sm leading-relaxed" style="color: var(--muted);">
+        <div class="border overflow-hidden bg-white" style="border-color: var(--border);">
+          <img id="modal-img" src="" alt="" class="w-full max-h-72 object-contain mx-auto" />
+        </div>
+
+        <div id="modal-metric-box" class="p-3.5 border font-mono-tabular text-xs" style="background-color: var(--surface); border-color: var(--border); color: var(--heading);"></div>
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wider mb-1" style="color: var(--heading);">Problema de Negócio</h4>
+          <p id="modal-problem"></p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wider mb-1" style="color: var(--heading);">Arquitetura &amp; Decisões Técnicas</h4>
+          <p id="modal-arch"></p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-xs uppercase tracking-wider mb-1" style="color: var(--heading);">Resultados Comprovados</h4>
+          <p id="modal-results"></p>
+        </div>
+        <div id="modal-tags" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <div class="pt-4 border-t flex flex-wrap gap-3 text-xs" style="border-color: var(--border);">
+        <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 font-medium rounded transition-opacity hover:opacity-90" style="background-color: var(--btn-bg); color: var(--btn-text);">Ver Repositório no GitHub ↗</a>
+        <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 border font-medium rounded transition-opacity hover:opacity-80" style="border-color: var(--border-strong); color: var(--heading);">Abrir Demo ↗</a>
+      </div>
     </div>
   </div>
 
-  <script src="assets/js/projects.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script>
+    const projects = [
+      {
+        id: '01',
+        track: 'financas',
+        category: 'Risco de Crédito & Bancário',
+        title: 'Credit Risk Evaluator & Decision Engine',
+        image: 'assets/img/credito_custo_limiar.png',
+        summary: 'Estimação de PD calibrada, ratings A–D, explicabilidade TreeSHAP por proponente e otimização do corte por matriz de custo financeiro.',
+        metric: '83,1% Recall Default · −22,4% Custo Esperado',
+        submetric: 'PR-AUC 0,8197 · ROC-AUC 0,9084 · KS 0,6665',
+        problem: 'Cortes padrões (0.50) ignoram a assimetria de risco bancário, onde aprovar um mau pagador (Falso Negativo) custa 5x mais que recusar um bom cliente.',
+        arch: 'Split estratificado pré-engenharia (80/20, zero leakage), Pipeline encapsulado por fold (SimpleImputer com indicador, RobustScaler, OneHotEncoder), tuning com Optuna, calibração isotônica 5-fold e simulador What-If em Streamlit.',
+        results: 'Otimização do limiar para 0.16 elevou o Recall de Default de 64,3% para 83,1% (642/773 inadimplentes capturados), reduzindo o custo esperado em 22,4% com Brier Score de 0,0953.',
+        tags: ['XGBoost', 'CalibratedClassifierCV', 'Optuna', 'SHAP', 'Scikit-Learn', 'Streamlit'],
+        github: 'https://github.com/tiago-kv/Credit-Risk-Evaluator',
+        demo: ''
+      },
+      {
+        id: '02',
+        track: 'financas',
+        category: 'Compliance, Antifraude & Auditoria',
+        title: 'Detector de Anomalias na Cota Parlamentar (CEAP)',
+        image: 'assets/img/ceap_grafo_auditoria.png',
+        summary: 'Ensemble não supervisionado (IF + LOF + Robust MAD), SHAP e grafos bipartidos sobre 442 mil notas fiscais públicas para priorização de auditoria.',
+        metric: '23,8x Lift (Top 2%) · −83,8% de Ruído',
+        submetric: '422.126 despesas · R$ 514,36 milhões auditados',
+        problem: 'Triar manualmente centenas de milhares de notas fiscais públicas sem rótulos prévios de fraude, evitando falsos positivos em massa.',
+        arch: 'Separação auditável de 19.897 estornos, feature engineering em DuckDB, ensemble upper-tail combinando Isolation Forest, LOF estratificado por subcota e Robust MAD, validação OOT (2024→2025) e grafo bipartido NetworkX (628 deputados × 32.363 fornecedores).',
+        results: 'Auditar apenas 2% dos registros captura 47,7% do valor de risco (Lift 23,8x). O consenso IF ∩ LOF reduziu a fila de alertas em 83,8% (21.107 → 3.410) elevando a precisão de 19,8% para 31,1%.',
+        tags: ['Isolation Forest', 'LOF (L1)', 'Robust MAD', 'SHAP', 'NetworkX', 'DuckDB'],
+        github: 'https://github.com/tiago-kv/detector-anomalias-cota-parlamentar',
+        demo: ''
+      },
+      {
+        id: '03',
+        track: 'financas',
+        category: 'Macroeconomia & Séries Temporais',
+        title: 'Selic, Inadimplência & Pix — Séries Temporais',
+        image: 'assets/img/selic_previsao_inadimplencia.png',
+        summary: 'Quantificação da defasagem monetária entre taxa Selic e inadimplência (PF vs PJ) com previsão causal e automação mensal DataOps.',
+        metric: 'MAPE 2,24% (PF) · 2,13% (Pix)',
+        submetric: 'Defasagem PF: 8 meses (p = 0,00002)',
+        problem: 'Mensurar em quantos meses um choque na taxa Selic impacta a inadimplência real e prever séries financeiras sem vazamento de dados futuros.',
+        arch: 'Ingestão automatizada via APIs do BCB (SGS + Olinda Pix) e IBGE SIDRA, testes ADF/KPSS e CCF em primeiras diferenças estacionárias, validação cruzada em janela expansiva comparando Seasonal Naive, SARIMAX, Prophet e LightGBM recursivo.',
+        results: 'Inadimplência PF acelera 8 meses após choque da Selic (r = +0,323) vs 14 meses na PJ. SARIMAX atingiu 2,24% MAPE em PF (−88% de erro vs Naive) e Prophet liderou em Pix (2,13% MAPE).',
+        tags: ['SARIMAX', 'Prophet', 'LightGBM', 'Statsmodels', 'APIs BCB/IBGE', 'GitHub Actions'],
+        github: 'https://github.com/tiago-kv/selic-inadimplencia-pix-ts',
+        demo: ''
+      },
+      {
+        id: '04',
+        track: 'ia',
+        category: 'Varejo, Visão Multimodal & Recomendação',
+        title: 'Consultor de Estilo Visual & Motor de Looks',
+        image: 'assets/img/moda_lookbook_4caixas.png',
+        summary: 'Motor multimodal de busca por foto e montagem automática de looks em 4 peças, resolvendo cold start sem histórico de cliques.',
+        metric: '95,0% Recall@1 · 10.361 peças HD',
+        submetric: '98,5% Recall@5 vs 23,5% baseline HSV',
+        problem: 'Recomendar peças visualmente compatíveis a partir de fotos reais tiradas no celular em lojas sem histórico prévio de navegação.',
+        arch: 'Scraping ético (robots.txt) de 18 marcas brasileiras, filtro Laplaciano e máscara YCbCr, busca vetorial Fashion-CLIP + FAISS, scorer siamês treinado em Polyvore Outfits e diversidade MMR em 4 slots de look.',
+        results: 'Recall@1 de 95,0% em fotos de celular, +10,4 p.p. em ROC-AUC de compatibilidade (69,0% vs 58,6%) e 4,74 subcategorias distintas a cada 5 sugestões.',
+        tags: ['Fashion-CLIP', 'FAISS', 'PyTorch', 'Streamlit', 'Web Scraping', 'YCbCr'],
+        github: 'https://github.com/tiago-kv/busca-visual-moda-webscraping',
+        demo: 'https://huggingface.co/spaces/LossAndFound/visual_style_consultant'
+      },
+      {
+        id: '05',
+        track: 'ia',
+        category: 'LegalTech, GovTech & NLP / RAG',
+        title: 'Assistente RAG Auditável (Câmara dos Deputados)',
+        image: 'assets/img/rag_comparativo_retrievers.png',
+        summary: 'Busca híbrida e geração fundamentada sobre proposições legislativas reais com citações obrigatórias e guardrail anti-alucinação.',
+        metric: '100% Hit@5 · 100% Bloqueio OOS',
+        submetric: 'MRR@5 0,9444 · 0,0% falsa recusa',
+        problem: 'Evitar que sistemas de LLM inventem artigos ou leis inexistentes ao responder perguntas sobre proposições legislativas.',
+        arch: 'Ingestão da API v2 da Câmara (220 proposições, 1.005 chunks), Reciprocal Rank Fusion (BM25Okapi + MiniLM FAISS), reranker Cross-Encoder em CPU e guardrail calibrado por sigmoide (τ = 0,55).',
+        results: 'Hit@5 saltou de 66,7% (denso puro) para 100,0%, bloqueio de 15/15 perguntas fora de escopo com 100% de precisão de citações e 85,5%–86,2% de groundedness.',
+        tags: ['BM25Okapi', 'FAISS', 'Cross-Encoder', 'MiniLM', 'Streamlit', 'pytest'],
+        github: 'https://github.com/tiago-kv/assistente-rag-auditavel',
+        demo: ''
+      },
+      {
+        id: '06',
+        track: 'publicos',
+        category: 'Logística, Seguros & Segurança Viária',
+        title: 'Previsão de Gravidade de Acidentes PRF + Geo',
+        image: 'assets/img/prf_mapa_geoespacial.png',
+        summary: 'Mapeamento de corredores críticos de 10 km e previsão calibrada de sinistros graves/fatais sem data leakage em validação futura.',
+        metric: 'ECE 0,0066 (−96,3%) · 75,4% Recall',
+        submetric: '213.497 ocorrências · Teste OOT 2025',
+        problem: 'Prever probabilidade real de sinistros graves usando apenas informações disponíveis no momento da ocorrência, sem vazamento pós-evento.',
+        arch: 'Coleta de 213 mil ocorrências PRF (2023–2025), camada Silver em DuckDB Parquet ZSTD (−90,2% disco), bloqueio programático de colunas pós-evento, calibração isotônica, SHAP e mapas Folium.',
+        results: 'Calibração isotônica reduziu o ECE de 0,1782 para 0,0066 em OOT 2025 (N = 72.529). Ajuste de limiar (0,260 → 0,230) elevou Recall para 75,4% (+1.974 sinistros graves detectados).',
+        tags: ['XGBoost', 'LightGBM', 'Calibração Isotônica', 'SHAP', 'DuckDB', 'Folium'],
+        github: 'https://github.com/tiago-kv/prf-gravidade-acidentes-ml',
+        demo: ''
+      },
+      {
+        id: '07',
+        track: 'publicos',
+        category: 'Saúde Pública, SQL Analítico & Estatística',
+        title: 'Sazonalidade Hospitalar e Leitos de UTI (SRAG)',
+        image: 'assets/img/srag_leitos_uti.png',
+        summary: 'Consultas SQL OLAP sobre 547 mil notificações do SUS com auditoria de viés de ausência e dimensionamento de leitos de UTI.',
+        metric: '+65,4% Choque UTI (+1.154 leitos)',
+        submetric: '9 queries .sql · 547 mil notificações SUS',
+        problem: 'Dimensionar a pressão sazonal sobre leitos de UTI comprovando que os resultados não estão distorcidos por 39,1% de datas ausentes.',
+        arch: '9 queries SQL dedicadas (CTEs, Window Functions, LAG, DENSE_RANK, PERCENTILE_CONT) em DuckDB sobre OpenDATASUS, testes não-paramétricos (Kruskal-Wallis, Mann-Whitney + Holm) e bootstrap 2.000x.',
+        results: '92,1% do choque de ocupação decorre do volume de admissões; comprovada censura administrativa homogênea entre altas (63,9%) e óbitos (66,0%) sem viés estadual (Spearman ρ = +0,097, p = 0,630).',
+        tags: ['SQL (.sql)', 'DuckDB OLAP', 'Parquet ZSTD', 'SciPy', 'Statsmodels', 'pytest'],
+        github: 'https://github.com/tiago-kv/srag-analise-hospitalar-sql',
+        demo: ''
+      }
+    ];
+
+    const listEl = document.getElementById('projects-list');
+    const modal = document.getElementById('project-modal');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.track === filter);
+      listEl.innerHTML = filtered.map(p => `
+        <article class="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center group" style="border-color: var(--border);">
+          <div class="md:col-span-4">
+            <button onclick="openModal('${p.id}')" type="button" class="block w-full text-left border overflow-hidden cursor-pointer transition-transform duration-200 group-hover:scale-[1.01]" style="border-color: var(--border); background-color: #FFFFFF;">
+              <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full aspect-[16/10] object-cover" />
+            </button>
+          </div>
+
+          <div class="md:col-span-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="font-mono-tabular font-medium" style="color: var(--accent);">${p.id}</span>
+              <span style="color: var(--subtle);">· ${p.category}</span>
+            </div>
+            <h3 class="font-serif-editorial text-2xl sm:text-[26px] leading-tight" style="color: var(--heading);">
+              <button onclick="openModal('${p.id}')" type="button" class="text-left hover:underline underline-offset-4 cursor-pointer">${p.title}</button>
+            </h3>
+            <p class="text-sm leading-relaxed" style="color: var(--muted);">${p.summary}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${p.tags.slice(0, 4).map(t => `<span class="text-[11px] font-mono-tabular px-2 py-0.5 border" style="border-color: var(--border); color: var(--muted);">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="md:col-span-3 md:text-right flex flex-col md:items-end justify-between gap-3">
+            <div>
+              <div class="font-mono-tabular text-sm font-medium" style="color: var(--heading);">${p.metric}</div>
+              <div class="text-xs mt-1" style="color: var(--subtle);">${p.submetric}</div>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs pt-1">
+              <button onclick="openModal('${p.id}')" type="button" class="font-medium underline underline-offset-4 cursor-pointer" style="color: var(--accent);">Detalhes técnicos</button>
+              <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="hover:underline" style="color: var(--muted);">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-category').textContent = `${p.id} · ${p.category}`;
+      document.getElementById('modal-title').textContent = p.title;
+      const mImg = document.getElementById('modal-img');
+      mImg.src = p.image;
+      mImg.alt = p.title;
+      document.getElementById('modal-metric-box').textContent = `${p.metric}  |  ${p.submetric}`;
+      document.getElementById('modal-problem').textContent = p.problem;
+      document.getElementById('modal-arch').textContent = p.arch;
+      document.getElementById('modal-results').textContent = p.results;
+      document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="text-xs font-mono-tabular px-2 py-0.5 border" style="border-color: var(--border); background-color: var(--surface); color: var(--muted);">${t}</span>`).join('');
+      document.getElementById('modal-github').href = p.github;
+
+      const demoBtn = document.getElementById('modal-demo');
+      if (p.demo) {
+        demoBtn.href = p.demo;
+        demoBtn.classList.remove('hidden');
+      } else {
+        demoBtn.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.style.borderColor = 'var(--border)';
+          b.style.backgroundColor = 'transparent';
+          b.style.color = 'var(--muted)';
+        });
+        btn.style.borderColor = 'var(--border-strong)';
+        btn.style.backgroundColor = 'var(--btn-bg)';
+        btn.style.color = 'var(--btn-text)';
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-toggle').textContent = isDark ? 'Modo Claro' : 'Modo Escuro';
+      document.getElementById('theme-toggle-mobile').textContent = isDark ? 'Claro' : 'Escuro';
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    renderProjects();
+  </script>
 </body>
 </html>
