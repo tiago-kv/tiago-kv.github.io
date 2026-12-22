@@ -118,7 +118,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t text-xs" style="border-color: var(--border);">
         <div>
           <div class="mb-1" style="color: var(--subtle);">Portfólio</div>
-          <div class="font-medium" style="color: var(--heading);">7 projetos com CI</div>
+          <div class="font-medium" style="color: var(--heading);">8 projetos com CI</div>
         </div>
         <div>
           <div class="mb-1" style="color: var(--subtle);">Cloud &amp; Dados</div>
@@ -145,9 +145,9 @@
 
         <!-- Filters -->
         <div class="flex flex-wrap gap-2 text-xs" id="filter-bar">
-          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded border font-medium cursor-pointer" style="border-color: var(--border-strong); background-color: var(--btn-bg); color: var(--btn-text);">Todos (7)</button>
+          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded border font-medium cursor-pointer" style="border-color: var(--border-strong); background-color: var(--btn-bg); color: var(--btn-text);">Todos (8)</button>
           <button data-filter="financas" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Finanças &amp; Risco (3)</button>
-          <button data-filter="ia" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">IA &amp; Visão (2)</button>
+          <button data-filter="ia" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">IA &amp; Visão (3)</button>
           <button data-filter="publicos" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Dados Públicos &amp; SQL (2)</button>
         </div>
       </div>
@@ -374,6 +374,22 @@
         results: '92,1% do choque de ocupação decorre do volume de admissões; comprovada censura administrativa homogênea entre altas (63,9%) e óbitos (66,0%) sem viés estadual (Spearman ρ = +0,097, p = 0,630).',
         tags: ['SQL (.sql)', 'DuckDB OLAP', 'Parquet ZSTD', 'SciPy', 'Statsmodels', 'pytest'],
         github: 'https://github.com/tiago-kv/srag-analise-hospitalar-sql',
+        demo: ''
+      },
+      {
+        id: '08',
+        track: 'ia',
+        category: 'AgroTech, Visão Computacional & Serving API',
+        title: 'Agro Grad-CAM — Diagnóstico Foliar + API FastAPI/Docker',
+        image: 'assets/img/agro_gradcam_api.png',
+        summary: 'Classificador de doenças em folhas de tomate (ResNet18) com mapas de calor Grad-CAM em PyTorch e interface web servida via FastAPI + Docker.',
+        metric: '90,32% Accuracy · Macro F1 0,8920',
+        submetric: '8.398 imagens reais · FastAPI + Docker + CI',
+        problem: 'Diagnosticar doenças foliares no campo com explicabilidade visual (provando que a rede neural olha para a lesão e não para o fundo) e servir o modelo via API REST.',
+        arch: 'Split estratificado 70/15/15 pré-transform (zero leakage), Transfer Learning com ResNet18 + early stopping por Macro F1, Grad-CAM puro com remoção segura de hooks, interface web em português no FastAPI (/predict) e container Docker com pytest no CI.',
+        results: 'Atingiu 90,32% de acurácia e 0,8920 de Macro F1 no teste inédito (N = 1.260; F1 0,98 em saudável e 0,93 em mancha bacteriana), com 6/6 testes de contrato aprovados.',
+        tags: ['PyTorch', 'Grad-CAM', 'ResNet18', 'FastAPI', 'Docker', 'pytest'],
+        github: 'https://github.com/tiago-kv/agro-gradcam-fastapi',
         demo: ''
       }
     ];
