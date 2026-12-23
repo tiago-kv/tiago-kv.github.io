@@ -118,7 +118,7 @@
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t text-xs" style="border-color: var(--border);">
         <div>
           <div class="mb-1" style="color: var(--subtle);">Portfólio</div>
-          <div class="font-medium" style="color: var(--heading);">8 projetos com CI</div>
+          <div class="font-medium" style="color: var(--heading);">9 projetos com CI</div>
         </div>
         <div>
           <div class="mb-1" style="color: var(--subtle);">Cloud &amp; Dados</div>
@@ -145,10 +145,10 @@
 
         <!-- Filters -->
         <div class="flex flex-wrap gap-2 text-xs" id="filter-bar">
-          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded border font-medium cursor-pointer" style="border-color: var(--border-strong); background-color: var(--btn-bg); color: var(--btn-text);">Todos (8)</button>
+          <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded border font-medium cursor-pointer" style="border-color: var(--border-strong); background-color: var(--btn-bg); color: var(--btn-text);">Todos (9)</button>
           <button data-filter="financas" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Finanças &amp; Risco (3)</button>
           <button data-filter="ia" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">IA &amp; Visão (3)</button>
-          <button data-filter="publicos" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Dados Públicos &amp; SQL (2)</button>
+          <button data-filter="publicos" type="button" class="filter-btn px-3 py-1.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--muted);">Dados Públicos &amp; SQL (3)</button>
         </div>
       </div>
 
@@ -390,6 +390,22 @@
         results: 'Atingiu 90,32% de acurácia e 0,8920 de Macro F1 no teste inédito (N = 1.260; F1 0,98 em saudável e 0,93 em mancha bacteriana), com 6/6 testes de contrato aprovados.',
         tags: ['PyTorch', 'Grad-CAM', 'ResNet18', 'FastAPI', 'Docker', 'pytest'],
         github: 'https://github.com/tiago-kv/agro-gradcam-fastapi',
+        demo: ''
+      },
+      {
+        id: '09',
+        track: 'publicos',
+        category: 'Agro, Clima & Engenharia Cloud (SQL + ML)',
+        title: 'Monitor Climático-Agrícola, Alertas 14d & Cenários de Safra',
+        image: 'assets/img/monitor_agro_clima.png',
+        summary: 'Pipeline ETL idempotente (Open-Meteo + IBGE PAM 10 anos) em PostgreSQL/Supabase com alertas de déficit hídrico 14d e simulação P10/P50/P90 de soja.',
+        metric: '51.492 dias · 12 Polos · Cenários P10/P50/P90',
+        submetric: 'LightGBM OOT: MAE 501,2 kg/ha · MAPE 15,79%',
+        problem: 'Monitorar risco hídrico operacional (14 dias) e projetar faixas realistas de produtividade de soja (kg/ha) para os 12 principais polos agrícolas do Brasil.',
+        arch: 'Star Schema em PostgreSQL/Supabase (UPSERT idempotente + Views SQL vw_alertas_deficit_14d e vw_resumo_hidrico_mensal), 10 safras IBGE PAM (2014–2023), LightGBM vs Ridge em split OOT, simulação híbrida (observado + 14d + percentis históricos), Streamlit e cron semanal no GitHub Actions.',
+        results: 'Persistência de 51.492 registros climáticos, 168 previsões de 14 dias e 120 safras municipais; LightGBM venceu em validação OOT (2022–2023) gerando faixas P10/P50/P90 por polo com 3/3 testes pytest aprovados.',
+        tags: ['PostgreSQL', 'Supabase', 'SQL Views', 'LightGBM', 'Open-Meteo / IBGE', 'Streamlit'],
+        github: 'https://github.com/tiago-kv/monitor-agro-clima-cloud',
         demo: ''
       }
     ];
